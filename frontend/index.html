@@ -232,6 +232,7 @@
     <div class="items">
       <button onclick="loadPreset('calc-ind')"><span class="method-tag post">POST</span>Расчёт по своему варианту</button>
       <button onclick="loadPreset('works-hist-ind')"><span class="method-tag get">GET</span>История по своему варианту</button>
+      <button onclick="loadPreset('run-tests-ind')"><span class="method-tag get">GET</span>Автотесты своего варианта</button>
     </div>
   </div>
 
@@ -352,11 +353,10 @@ const PRESETS = {
   "calc-ind": {
     method: "POST", url: API + "/works/calc-individual",
     body: JSON.stringify({
-      marketing_spend: 10000.0,
-      attributed_revenue: 25000.0,
-      agency_fee: 1500.0,
-      production_cost: 500.0,
-      period_days: 30
+      salary: 100000,
+      work_years: 30,
+      nonins_type: 2,
+      nonins_years: 1.5
     }, null, 2)
   },
   "works-hist-ind": {
@@ -375,7 +375,8 @@ const PRESETS = {
     body: JSON.stringify({username: "alice"}, null, 2)
   },
   "admin-stats": { method: "GET", url: API + "/admin/stats", body: "" },
-  "run-tests":   { method: "GET", url: API + "/admin/run-tests", body: "" }
+  "run-tests":   { method: "GET", url: API + "/admin/run-tests", body: "" },
+  "run-tests-ind": { method: "GET", url: API + "/admin/run-tests-individual", body: "" }
 };
 
 function loadPreset(name) {

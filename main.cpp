@@ -10,6 +10,7 @@
 #include "src/routes/public.hpp"
 #include "src/modules/example/stats.hpp"
 #include "src/modules/individual/task.hpp"
+#include "src/modules/individual/tests.hpp"
 
 
 #include <iostream>
@@ -36,6 +37,7 @@ int main() {
 
     // ---- 5. Единый формат ошибок ----
     svr.set_error_handler([](const httplib::Request& req, httplib::Response& res) {
+        if (!res.body.empty()) return;   // не затираем текст ошибки от модуля
         JObj o;
         o.int_("status", res.status);
         o.str("error", "Request failed");
@@ -81,6 +83,7 @@ int main() {
     Public::init_routes(svr);
     Example::init_routes(svr);      
     Individual::init_routes(svr);    
+    IndividualTests::init_routes(svr);
 
     // ---- 10. Старт ----
     std::cout << "=============================================" << std::endl;
